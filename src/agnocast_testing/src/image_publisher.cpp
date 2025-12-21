@@ -75,7 +75,7 @@ int main(int argc, char * argv[])
 {
   rclcpp::init(argc, argv);
 
-  agnocast::SingleThreadedAgnocastExecutor executor(rclcpp::ExecutorOptions(), 1);
+  agnocast::MultiThreadedAgnocastExecutor executor;
   auto node = std::make_shared<ImagePublisher>();
   executor.add_node(node);
   executor.spin();
